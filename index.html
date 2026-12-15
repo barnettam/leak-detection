@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17365d">
-  <title>K200 Leak Detection Lookup</title>
+  <title>Leak Detection Lookup</title>
   <style>
     :root {
       color-scheme: light;
@@ -131,12 +131,16 @@ button {
 <body>
   <main class="app">
     <header>
-      <h1>K200 Leak Detection</h1>
+      <h1>Leak Detection</h1>
       <p>Footage-to-grid location lookup</p>
     </header>
 
     <section class="panel" aria-labelledby="lookup-heading">
       <h2 id="lookup-heading" style="position:absolute;left:-9999px">Leak location lookup</h2>
+      <div class="field">
+        <label for="room">Room</label>
+        <select id="room"></select>
+      </div>
       <div class="field">
         <label for="zone">Detection zone</label>
         <select id="zone">
@@ -163,11 +167,3520 @@ button {
       </div>
     </section>
 
-    <footer>Works offline · Uses the edited NCCS and ITSD lookup sheets</footer>
+    <footer>Works offline · Room-specific NCCS and ITSD lookup data</footer>
   </main>
 
   <script>
-    const LOOKUP_DATA = {"zone1":[{"footage":4,"location":"AY-26","jurisdiction":"NCCS"},{"footage":8,"location":"AV-26","jurisdiction":"NCCS"},{"footage":16,"location":"AS-26","jurisdiction":"NCCS"},{"footage":22,"location":"AP-26","jurisdiction":"NCCS"},{"footage":26,"location":"AM-26","jurisdiction":"NCCS"},{"footage":43,"location":"AM-17","jurisdiction":"ITSD"},{"footage":49,"location":"AM-14","jurisdiction":"ITSD"},{"footage":58,"location":"AM-11","jurisdiction":"ITSD"},{"footage":66,"location":"AM-08","jurisdiction":"ITSD"},{"footage":71,"location":"AM-05","jurisdiction":"ITSD"},{"footage":79,"location":"AK-05","jurisdiction":"ITSD"},{"footage":84,"location":"AK-08","jurisdiction":"ITSD"},{"footage":92,"location":"AK-11","jurisdiction":"ITSD"},{"footage":99,"location":"AK-14","jurisdiction":"ITSD"},{"footage":106,"location":"AK-17","jurisdiction":"ITSD"},{"footage":110,"location":"AK-20","jurisdiction":"ITSD"},{"footage":115,"location":"AK-23","jurisdiction":"ITSD"},{"footage":119,"location":"AK-26","jurisdiction":"NCCS"},{"footage":128,"location":"AI-26","jurisdiction":"NCCS"},{"footage":149,"location":"AI-17","jurisdiction":"ITSD"},{"footage":154,"location":"AI-14","jurisdiction":"ITSD"},{"footage":161,"location":"AI-11","jurisdiction":"ITSD"},{"footage":164,"location":"AI-08","jurisdiction":"ITSD"},{"footage":167,"location":"AI-05","jurisdiction":"ITSD"},{"footage":175,"location":"AG-05","jurisdiction":"ITSD"},{"footage":180,"location":"AG-08","jurisdiction":"ITSD"},{"footage":185,"location":"AG-11","jurisdiction":"ITSD"},{"footage":190,"location":"AG-14","jurisdiction":"ITSD"},{"footage":199,"location":"AG-17","jurisdiction":"ITSD"},{"footage":204,"location":"AG-20","jurisdiction":"ITSD"},{"footage":209,"location":"AG-23","jurisdiction":"ITSD"},{"footage":217,"location":"AG-26","jurisdiction":"NCCS"},{"footage":222,"location":"AE-26","jurisdiction":"NCCS"},{"footage":242,"location":"AE-17","jurisdiction":"ITSD"},{"footage":247,"location":"AE-14","jurisdiction":"ITSD"},{"footage":252,"location":"AE-11","jurisdiction":"ITSD"},{"footage":260,"location":"AE-08","jurisdiction":"ITSD"},{"footage":265,"location":"AE-05","jurisdiction":"ITSD"},{"footage":270,"location":"AC-05","jurisdiction":"ITSD"},{"footage":275,"location":"AC-08","jurisdiction":"ITSD"},{"footage":279,"location":"AC-11","jurisdiction":"ITSD"},{"footage":286,"location":"AC-14","jurisdiction":"ITSD"},{"footage":291,"location":"AC-17","jurisdiction":"ITSD"},{"footage":297,"location":"AC-20","jurisdiction":"ITSD"},{"footage":305,"location":"AC-23","jurisdiction":"ITSD"},{"footage":313,"location":"AC-26","jurisdiction":"NCCS"},{"footage":318,"location":"AE-27","jurisdiction":"NCCS"},{"footage":324,"location":"AH-27","jurisdiction":"NCCS"},{"footage":327,"location":"AK-27","jurisdiction":"NCCS"},{"footage":332,"location":"AN-27","jurisdiction":"NCCS"},{"footage":337,"location":"AQ-27","jurisdiction":"NCCS"},{"footage":343,"location":"AT-27","jurisdiction":"NCCS"},{"footage":351,"location":"AW-27","jurisdiction":"NCCS"},{"footage":357,"location":"AY-28","jurisdiction":"NCCS"},{"footage":363,"location":"AW-29","jurisdiction":"NCCS"},{"footage":371,"location":"AT-29","jurisdiction":"NCCS"},{"footage":374,"location":"AQ-29","jurisdiction":"NCCS"},{"footage":382,"location":"AN-29","jurisdiction":"NCCS"},{"footage":388,"location":"AK-29","jurisdiction":"NCCS"},{"footage":394,"location":"AH-29","jurisdiction":"NCCS"},{"footage":400,"location":"AE-29","jurisdiction":"NCCS"},{"footage":406,"location":"AB-30","jurisdiction":"NCCS"},{"footage":414,"location":"AE-31","jurisdiction":"NCCS"},{"footage":421,"location":"AH-31","jurisdiction":"NCCS"},{"footage":428,"location":"AK-31","jurisdiction":"NCCS"},{"footage":434,"location":"AN-31","jurisdiction":"NCCS"},{"footage":440,"location":"AQ-31","jurisdiction":"NCCS"},{"footage":449,"location":"AT-31","jurisdiction":"NCCS"},{"footage":455,"location":"AW-31","jurisdiction":"NCCS"},{"footage":461,"location":"AY-32","jurisdiction":"NCCS"},{"footage":467,"location":"AW-33","jurisdiction":"NCCS"},{"footage":473,"location":"AT-33","jurisdiction":"NCCS"},{"footage":479,"location":"AQ-33","jurisdiction":"NCCS"},{"footage":486,"location":"AN-33","jurisdiction":"NCCS"},{"footage":492,"location":"AK-33","jurisdiction":"NCCS"},{"footage":498,"location":"AH-33","jurisdiction":"NCCS"},{"footage":501,"location":"AE-33","jurisdiction":"NCCS"},{"footage":508,"location":"AB-34","jurisdiction":"NCCS"},{"footage":514,"location":"AE-35","jurisdiction":"NCCS"},{"footage":524,"location":"AH-35","jurisdiction":"NCCS"},{"footage":530,"location":"AK-35","jurisdiction":"NCCS"},{"footage":537,"location":"AN-35","jurisdiction":"NCCS"},{"footage":543,"location":"AQ-35","jurisdiction":"NCCS"},{"footage":550,"location":"AT-35","jurisdiction":"NCCS"},{"footage":553,"location":"AW-35","jurisdiction":"NCCS"},{"footage":560,"location":"AY-36","jurisdiction":"NCCS"},{"footage":566,"location":"AW-37","jurisdiction":"NCCS"},{"footage":573,"location":"AT-37","jurisdiction":"NCCS"},{"footage":580,"location":"AQ-37","jurisdiction":"NCCS"},{"footage":586,"location":"AN-37","jurisdiction":"NCCS"},{"footage":593,"location":"AK-37","jurisdiction":"NCCS"},{"footage":597,"location":"AH-37","jurisdiction":"NCCS"},{"footage":600,"location":"AE-37","jurisdiction":"NCCS"},{"footage":607,"location":"AB-38","jurisdiction":"NCCS"},{"footage":617,"location":"AE-39","jurisdiction":"NCCS"},{"footage":624,"location":"AH-39","jurisdiction":"NCCS"},{"footage":631,"location":"AK-39","jurisdiction":"NCCS"},{"footage":642,"location":"AN-39","jurisdiction":"NCCS"},{"footage":645,"location":"AQ-39","jurisdiction":"NCCS"},{"footage":649,"location":"AT-39","jurisdiction":"NCCS"},{"footage":652,"location":"AW-39","jurisdiction":"NCCS"},{"footage":659,"location":"AY-40","jurisdiction":"NCCS"},{"footage":664,"location":"AW-41","jurisdiction":"NCCS"},{"footage":670,"location":"AT-41","jurisdiction":"NCCS"},{"footage":677,"location":"AQ-41","jurisdiction":"NCCS"},{"footage":688,"location":"AN-41","jurisdiction":"NCCS"},{"footage":692,"location":"AK-41","jurisdiction":"NCCS"},{"footage":699,"location":"AH-41","jurisdiction":"NCCS"},{"footage":707,"location":"AE-41","jurisdiction":"NCCS"},{"footage":714,"location":"AB-42","jurisdiction":"NCCS"},{"footage":721,"location":"AE-43","jurisdiction":"NCCS"},{"footage":729,"location":"AH-43","jurisdiction":"NCCS"},{"footage":737,"location":"AK-43","jurisdiction":"NCCS"},{"footage":740,"location":"AN-43","jurisdiction":"NCCS"},{"footage":744,"location":"AQ-43","jurisdiction":"NCCS"},{"footage":751,"location":"AT-43","jurisdiction":"NCCS"},{"footage":759,"location":"AW-43","jurisdiction":"NCCS"},{"footage":763,"location":"AY-44","jurisdiction":"NCCS"},{"footage":767,"location":"AW-45","jurisdiction":"NCCS"},{"footage":775,"location":"AT-45","jurisdiction":"NCCS"},{"footage":782,"location":"AQ-45","jurisdiction":"NCCS"},{"footage":786,"location":"AN-45","jurisdiction":"NCCS"},{"footage":794,"location":"AK-45","jurisdiction":"NCCS"},{"footage":800,"location":"AH-45","jurisdiction":"NCCS"},{"footage":806,"location":"AE-45","jurisdiction":"NCCS"},{"footage":810,"location":"AB-46","jurisdiction":"NCCS"},{"footage":818,"location":"AE-47","jurisdiction":"NCCS"},{"footage":822,"location":"AH-47","jurisdiction":"NCCS"},{"footage":830,"location":"AK-47","jurisdiction":"NCCS"},{"footage":838,"location":"AN-47","jurisdiction":"NCCS"},{"footage":846,"location":"AQ-47","jurisdiction":"NCCS"},{"footage":850,"location":"AT-47","jurisdiction":"NCCS"},{"footage":854,"location":"AW-47","jurisdiction":"NCCS"},{"footage":859,"location":"AY-48","jurisdiction":"NCCS"},{"footage":867,"location":"AW-49","jurisdiction":"NCCS"},{"footage":871,"location":"AT-49","jurisdiction":"NCCS"},{"footage":879,"location":"AQ-49","jurisdiction":"NCCS"},{"footage":884,"location":"AN-49","jurisdiction":"NCCS"},{"footage":892,"location":"AK-49","jurisdiction":"NCCS"},{"footage":896,"location":"AH-49","jurisdiction":"NCCS"},{"footage":900,"location":"AE-49","jurisdiction":"NCCS"},{"footage":905,"location":"AB-50","jurisdiction":"NCCS"},{"footage":915,"location":"AE-51","jurisdiction":"NCCS"},{"footage":924,"location":"AH-51","jurisdiction":"NCCS"},{"footage":935,"location":"AK-51","jurisdiction":"NCCS"},{"footage":939,"location":"AN-51","jurisdiction":"NCCS"},{"footage":948,"location":"AQ-51","jurisdiction":"NCCS"},{"footage":952,"location":"AT-51","jurisdiction":"NCCS"},{"footage":957,"location":"AW-51","jurisdiction":"NCCS"},{"footage":961,"location":"AY-52","jurisdiction":"NCCS"},{"footage":965,"location":"AW-53","jurisdiction":"NCCS"},{"footage":970,"location":"AT-53","jurisdiction":"NCCS"},{"footage":979,"location":"AQ-53","jurisdiction":"NCCS"},{"footage":988,"location":"AN-53","jurisdiction":"NCCS"},{"footage":992,"location":"AK-53","jurisdiction":"NCCS"},{"footage":997,"location":"AH-53","jurisdiction":"NCCS"},{"footage":1001,"location":"AE-53","jurisdiction":"NCCS"},{"footage":1010,"location":"AB-54","jurisdiction":"NCCS"},{"footage":1020,"location":"AE-55","jurisdiction":"NCCS"},{"footage":1029,"location":"AH-55","jurisdiction":"NCCS"},{"footage":1033,"location":"AK-55","jurisdiction":"NCCS"},{"footage":1038,"location":"AN-55","jurisdiction":"NCCS"},{"footage":1047,"location":"AQ-55","jurisdiction":"NCCS"},{"footage":1052,"location":"AT-55","jurisdiction":"NCCS"},{"footage":1057,"location":"AW-55","jurisdiction":"NCCS"},{"footage":1061,"location":"AY-56","jurisdiction":"NCCS"},{"footage":1066,"location":"AW-57","jurisdiction":"NCCS"},{"footage":1076,"location":"AT-57","jurisdiction":"NCCS"},{"footage":1080,"location":"AQ-57","jurisdiction":"NCCS"},{"footage":1090,"location":"AN-57","jurisdiction":"NCCS"},{"footage":1095,"location":"AK-57","jurisdiction":"NCCS"},{"footage":1102,"location":"AH-57","jurisdiction":"NCCS"},{"footage":1109,"location":"AE-57","jurisdiction":"NCCS"},{"footage":1116,"location":"AB-58","jurisdiction":"NCCS"},{"footage":1123,"location":"AE-59","jurisdiction":"NCCS"},{"footage":1129,"location":"AH-59","jurisdiction":"NCCS"},{"footage":1139,"location":"AK-59","jurisdiction":"NCCS"},{"footage":1144,"location":"AN-59","jurisdiction":"NCCS"},{"footage":1149,"location":"AQ-59","jurisdiction":"NCCS"},{"footage":1154,"location":"AT-59","jurisdiction":"NCCS"},{"footage":1159,"location":"AT-61","jurisdiction":"NCCS"},{"footage":1169,"location":"AQ-61","jurisdiction":"NCCS"},{"footage":1174,"location":"AN-61","jurisdiction":"NCCS"},{"footage":1184,"location":"AK-61","jurisdiction":"NCCS"},{"footage":1189,"location":"AH-61","jurisdiction":"NCCS"},{"footage":1194,"location":"AE-61","jurisdiction":"NCCS"},{"footage":1199,"location":"AB-62","jurisdiction":"NCCS"},{"footage":1206,"location":"AE-63","jurisdiction":"NCCS"},{"footage":1215,"location":"AH-63","jurisdiction":"NCCS"},{"footage":1220,"location":"AK-63","jurisdiction":"NCCS"},{"footage":1225,"location":"AN-63","jurisdiction":"NCCS"},{"footage":1230,"location":"AQ-63","jurisdiction":"NCCS"},{"footage":1236,"location":"AT-63","jurisdiction":"NCCS"},{"footage":1246,"location":"AT-65","jurisdiction":"NCCS"},{"footage":1251,"location":"AQ-65","jurisdiction":"NCCS"},{"footage":1257,"location":"AN-65","jurisdiction":"NCCS"},{"footage":1268,"location":"AH-65","jurisdiction":"NCCS"},{"footage":1273,"location":"AE-65","jurisdiction":"NCCS"},{"footage":1278,"location":"AB-70","jurisdiction":"NCCS"},{"footage":1284,"location":"AE-67","jurisdiction":"NCCS"},{"footage":1292,"location":"AH-67","jurisdiction":"NCCS"},{"footage":1300,"location":"AK-67","jurisdiction":"NCCS"},{"footage":1305,"location":"AN-67","jurisdiction":"NCCS"},{"footage":1311,"location":"AQ-67","jurisdiction":"NCCS"},{"footage":1316,"location":"AT-67","jurisdiction":"NCCS"},{"footage":1322,"location":"AT-69","jurisdiction":"NCCS"},{"footage":1328,"location":"AQ-69","jurisdiction":"NCCS"},{"footage":1333,"location":"AN-69","jurisdiction":"NCCS"},{"footage":1339,"location":"AK-69","jurisdiction":"NCCS"},{"footage":1348,"location":"AH-69","jurisdiction":"NCCS"},{"footage":1356,"location":"AE-69","jurisdiction":"NCCS"},{"footage":1361,"location":"AB-70","jurisdiction":"NCCS"},{"footage":1367,"location":"AE-71","jurisdiction":"NCCS"},{"footage":1373,"location":"AH-71","jurisdiction":"NCCS"},{"footage":1378,"location":"AK-71","jurisdiction":"NCCS"},{"footage":1390,"location":"AM-71","jurisdiction":"NCCS"}],"zone2":[{"footage":20,"location":"BA-32","jurisdiction":"NCCS"},{"footage":26,"location":"BA-35","jurisdiction":"NCCS"},{"footage":32,"location":"BA-38","jurisdiction":"NCCS"},{"footage":37,"location":"BA-41","jurisdiction":"NCCS"},{"footage":41,"location":"BA-44","jurisdiction":"NCCS"},{"footage":47,"location":"BA-47","jurisdiction":"NCCS"},{"footage":53,"location":"BA-50","jurisdiction":"NCCS"},{"footage":58,"location":"BA-53","jurisdiction":"NCCS"},{"footage":64,"location":"BA-56","jurisdiction":"NCCS"},{"footage":71,"location":"BA-59","jurisdiction":"NCCS"},{"footage":77,"location":"BA-62","jurisdiction":"NCCS"},{"footage":84,"location":"BA-65","jurisdiction":"NCCS"},{"footage":90,"location":"BA-68","jurisdiction":"NCCS"},{"footage":97,"location":"BC-68","jurisdiction":"NCCS"},{"footage":104,"location":"BC-65","jurisdiction":"NCCS"},{"footage":110,"location":"BC-62","jurisdiction":"NCCS"},{"footage":115,"location":"BC-59","jurisdiction":"NCCS"},{"footage":122,"location":"BC-56","jurisdiction":"NCCS"},{"footage":128,"location":"BC-53","jurisdiction":"NCCS"},{"footage":133,"location":"BC-50","jurisdiction":"ITSD"},{"footage":138,"location":"BC-47","jurisdiction":"ITSD"},{"footage":145,"location":"BC-44","jurisdiction":"ITSD"},{"footage":152,"location":"BC-41","jurisdiction":"ITSD"},{"footage":159,"location":"BC-38","jurisdiction":"ITSD"},{"footage":164,"location":"BC-35","jurisdiction":"ITSD"},{"footage":171,"location":"BC-32","jurisdiction":"ITSD"},{"footage":174,"location":"BD-30","jurisdiction":"ITSD"},{"footage":185,"location":"BE-32","jurisdiction":"ITSD"},{"footage":187,"location":"BE-35","jurisdiction":"ITSD"},{"footage":192,"location":"BE-38","jurisdiction":"ITSD"},{"footage":199,"location":"BE-41","jurisdiction":"ITSD"},{"footage":207,"location":"BE-44","jurisdiction":"ITSD"},{"footage":212,"location":"BE-47","jurisdiction":"ITSD"},{"footage":219,"location":"BE-50","jurisdiction":"ITSD"},{"footage":224,"location":"BE-53","jurisdiction":"NCCS"},{"footage":229,"location":"BE-56","jurisdiction":"NCCS"},{"footage":237,"location":"BE-59","jurisdiction":"NCCS"},{"footage":244,"location":"BE-62","jurisdiction":"NCCS"},{"footage":249,"location":"BE-65","jurisdiction":"NCCS"},{"footage":255,"location":"BE-68","jurisdiction":"NCCS"},{"footage":262,"location":"BG-68","jurisdiction":"NCCS"},{"footage":268,"location":"BG-65","jurisdiction":"NCCS"},{"footage":275,"location":"BG-62","jurisdiction":"NCCS"},{"footage":283,"location":"BG-59","jurisdiction":"NCCS"},{"footage":289,"location":"BG-56","jurisdiction":"NCCS"},{"footage":294,"location":"BG-53","jurisdiction":"NCCS"},{"footage":302,"location":"BG-50","jurisdiction":"ITSD"},{"footage":307,"location":"BG-47","jurisdiction":"ITSD"},{"footage":315,"location":"BG-44","jurisdiction":"ITSD"},{"footage":321,"location":"BG-41","jurisdiction":"ITSD"},{"footage":329,"location":"BG-38","jurisdiction":"ITSD"},{"footage":334,"location":"BG-35","jurisdiction":"ITSD"},{"footage":340,"location":"BG-32","jurisdiction":"ITSD"},{"footage":345,"location":"BH-30","jurisdiction":"ITSD"},{"footage":353,"location":"BI-32","jurisdiction":"ITSD"},{"footage":359,"location":"BI-35","jurisdiction":"ITSD"},{"footage":368,"location":"BI-38","jurisdiction":"ITSD"},{"footage":371,"location":"BI-41","jurisdiction":"ITSD"},{"footage":374,"location":"BI-44","jurisdiction":"ITSD"},{"footage":377,"location":"BI-47","jurisdiction":"ITSD"},{"footage":382,"location":"BI-50","jurisdiction":"ITSD"},{"footage":388,"location":"BI-53","jurisdiction":"NCCS"},{"footage":394,"location":"BI-56","jurisdiction":"NCCS"},{"footage":402,"location":"BI-59","jurisdiction":"NCCS"},{"footage":408,"location":"BI-62","jurisdiction":"NCCS"},{"footage":414,"location":"BI-65","jurisdiction":"NCCS"},{"footage":420,"location":"BI-68","jurisdiction":"NCCS"},{"footage":426,"location":"BK-68","jurisdiction":"NCCS"},{"footage":432,"location":"BK-65","jurisdiction":"NCCS"},{"footage":441,"location":"BK-62","jurisdiction":"NCCS"},{"footage":447,"location":"BK-59","jurisdiction":"NCCS"},{"footage":453,"location":"BK-56","jurisdiction":"NCCS"},{"footage":459,"location":"BK-53","jurisdiction":"NCCS"},{"footage":465,"location":"BK-50","jurisdiction":"ITSD"},{"footage":471,"location":"BK-47","jurisdiction":"ITSD"},{"footage":477,"location":"BK-44","jurisdiction":"ITSD"},{"footage":490,"location":"BK-38","jurisdiction":"ITSD"},{"footage":494,"location":"BK-35","jurisdiction":"ITSD"},{"footage":499,"location":"BK-32","jurisdiction":"ITSD"},{"footage":506,"location":"BL-30","jurisdiction":"ITSD"},{"footage":512,"location":"BM-32","jurisdiction":"ITSD"},{"footage":518,"location":"BM-35","jurisdiction":"ITSD"},{"footage":525,"location":"BM-38","jurisdiction":"ITSD"},{"footage":531,"location":"BM-41","jurisdiction":"ITSD"},{"footage":538,"location":"BM-44","jurisdiction":"ITSD"},{"footage":541,"location":"BM-47","jurisdiction":"ITSD"},{"footage":547,"location":"BM-50","jurisdiction":"ITSD"},{"footage":551,"location":"BM-53","jurisdiction":"NCCS"},{"footage":557,"location":"BM-56","jurisdiction":"NCCS"},{"footage":564,"location":"BM-59","jurisdiction":"NCCS"},{"footage":570,"location":"BM-62","jurisdiction":"NCCS"},{"footage":577,"location":"BM-65","jurisdiction":"NCCS"},{"footage":584,"location":"BM-68","jurisdiction":"NCCS"},{"footage":591,"location":"BO-68","jurisdiction":"NCCS"},{"footage":597,"location":"BO-65","jurisdiction":"NCCS"},{"footage":604,"location":"BO-62","jurisdiction":"NCCS"},{"footage":611,"location":"BO-59","jurisdiction":"NCCS"},{"footage":618,"location":"BO-56","jurisdiction":"NCCS"},{"footage":625,"location":"BO-53","jurisdiction":"NCCS"},{"footage":632,"location":"BO-50","jurisdiction":"ITSD"},{"footage":637,"location":"BO-47","jurisdiction":"ITSD"},{"footage":642,"location":"BO-44","jurisdiction":"ITSD"},{"footage":649,"location":"BO-41","jurisdiction":"ITSD"},{"footage":657,"location":"BO-38","jurisdiction":"ITSD"},{"footage":662,"location":"BO-35","jurisdiction":"ITSD"},{"footage":667,"location":"BO-32","jurisdiction":"ITSD"},{"footage":671,"location":"BP-30","jurisdiction":"ITSD"},{"footage":678,"location":"BQ-32","jurisdiction":"ITSD"},{"footage":685,"location":"BQ-35","jurisdiction":"ITSD"},{"footage":696,"location":"BQ-38","jurisdiction":"ITSD"},{"footage":703,"location":"BQ-41","jurisdiction":"ITSD"},{"footage":711,"location":"BQ-44","jurisdiction":"ITSD"},{"footage":716,"location":"BQ-47","jurisdiction":"ITSD"},{"footage":722,"location":"BQ-50","jurisdiction":"ITSD"},{"footage":727,"location":"BQ-53","jurisdiction":"NCCS"},{"footage":733,"location":"BQ-56","jurisdiction":"NCCS"},{"footage":737,"location":"BQ-59","jurisdiction":"NCCS"},{"footage":741,"location":"BQ-62","jurisdiction":"NCCS"},{"footage":744,"location":"BQ-65","jurisdiction":"NCCS"},{"footage":748,"location":"BQ-68","jurisdiction":"NCCS"},{"footage":760,"location":"BS-65","jurisdiction":"ITSD"},{"footage":767,"location":"BS-62","jurisdiction":"ITSD"},{"footage":775,"location":"BS-59","jurisdiction":"ITSD"},{"footage":779,"location":"BS-56","jurisdiction":"ITSD"},{"footage":787,"location":"BS-53","jurisdiction":"ITSD"},{"footage":791,"location":"BS-50","jurisdiction":"ITSD"},{"footage":799,"location":"BS-47","jurisdiction":"ITSD"},{"footage":807,"location":"BS-44","jurisdiction":"ITSD"},{"footage":847,"location":"BU-35","jurisdiction":"ITSD"},{"footage":855,"location":"BU-38","jurisdiction":"ITSD"},{"footage":859,"location":"BU-41","jurisdiction":"ITSD"},{"footage":867,"location":"BU-44","jurisdiction":"ITSD"},{"footage":871,"location":"BU-47","jurisdiction":"ITSD"},{"footage":875,"location":"BU-50","jurisdiction":"ITSD"},{"footage":884,"location":"BU-53","jurisdiction":"ITSD"},{"footage":892,"location":"BU-56","jurisdiction":"ITSD"},{"footage":905,"location":"BU-59","jurisdiction":"ITSD"},{"footage":913,"location":"BU-62","jurisdiction":"ITSD"},{"footage":918,"location":"BU-65","jurisdiction":"ITSD"},{"footage":926,"location":"BU-68","jurisdiction":"ITSD"},{"footage":931,"location":"BW-68","jurisdiction":"ITSD"},{"footage":937,"location":"BW-65","jurisdiction":"ITSD"},{"footage":943,"location":"BW-62","jurisdiction":"ITSD"},{"footage":950,"location":"BW-59","jurisdiction":"ITSD"},{"footage":958,"location":"BW-56","jurisdiction":"ITSD"},{"footage":964,"location":"BW-53","jurisdiction":"ITSD"},{"footage":971,"location":"BW-50","jurisdiction":"ITSD"},{"footage":976,"location":"BW-47","jurisdiction":"ITSD"},{"footage":981,"location":"BW-44","jurisdiction":"ITSD"},{"footage":986,"location":"BW-41","jurisdiction":"ITSD"},{"footage":990,"location":"BW-38","jurisdiction":"ITSD"},{"footage":996,"location":"BW-35","jurisdiction":"ITSD"},{"footage":1001,"location":"BW-32","jurisdiction":"ITSD"},{"footage":1006,"location":"BX-30","jurisdiction":"ITSD"},{"footage":1012,"location":"BY-32","jurisdiction":"ITSD"},{"footage":1017,"location":"BY-35","jurisdiction":"ITSD"},{"footage":1021,"location":"BY-38","jurisdiction":"ITSD"},{"footage":1030,"location":"BY-41","jurisdiction":"ITSD"},{"footage":1035,"location":"BY-44","jurisdiction":"ITSD"},{"footage":1040,"location":"BY-47","jurisdiction":"ITSD"},{"footage":1049,"location":"BY-50","jurisdiction":"ITSD"},{"footage":1056,"location":"BY-53","jurisdiction":"ITSD"},{"footage":1063,"location":"BY-56","jurisdiction":"ITSD"},{"footage":1069,"location":"BY-59","jurisdiction":"ITSD"},{"footage":1075,"location":"BY-62","jurisdiction":"ITSD"},{"footage":1080,"location":"BY-65","jurisdiction":"ITSD"},{"footage":1085,"location":"BY-68","jurisdiction":"ITSD"},{"footage":1091,"location":"CA-68","jurisdiction":"ITSD"},{"footage":1096,"location":"CA-65","jurisdiction":"ITSD"},{"footage":1102,"location":"CA-62","jurisdiction":"ITSD"},{"footage":1107,"location":"CA-59","jurisdiction":"ITSD"},{"footage":1113,"location":"CA-56","jurisdiction":"ITSD"},{"footage":1119,"location":"CA-53","jurisdiction":"ITSD"},{"footage":1124,"location":"CA-50","jurisdiction":"ITSD"},{"footage":1130,"location":"CA-47","jurisdiction":"ITSD"},{"footage":1137,"location":"CA-44","jurisdiction":"ITSD"},{"footage":1143,"location":"CA-41","jurisdiction":"ITSD"},{"footage":1149,"location":"CA-38","jurisdiction":"ITSD"},{"footage":1154,"location":"CA-35","jurisdiction":"ITSD"},{"footage":1159,"location":"CA-32","jurisdiction":"ITSD"},{"footage":1164,"location":"CB-30","jurisdiction":"ITSD"},{"footage":1170,"location":"CC-32","jurisdiction":"ITSD"},{"footage":1175,"location":"CC-35","jurisdiction":"ITSD"},{"footage":1181,"location":"CC-38","jurisdiction":"ITSD"},{"footage":1187,"location":"CC-41","jurisdiction":"ITSD"},{"footage":1193,"location":"CC-44","jurisdiction":"ITSD"},{"footage":1199,"location":"CC-47","jurisdiction":"ITSD"},{"footage":1205,"location":"CC-50","jurisdiction":"ITSD"},{"footage":1211,"location":"CC-53","jurisdiction":"ITSD"},{"footage":1217,"location":"CC-56","jurisdiction":"ITSD"},{"footage":1224,"location":"CC-59","jurisdiction":"ITSD"},{"footage":1230,"location":"CC-62","jurisdiction":"ITSD"},{"footage":1235,"location":"CC-65","jurisdiction":"ITSD"},{"footage":1241,"location":"CC-68","jurisdiction":"ITSD"},{"footage":1247,"location":"CE-68","jurisdiction":"ITSD"},{"footage":1254,"location":"CE-65","jurisdiction":"ITSD"},{"footage":1260,"location":"CE-62","jurisdiction":"ITSD"},{"footage":1267,"location":"CE-59","jurisdiction":"ITSD"},{"footage":1273,"location":"CE-56","jurisdiction":"ITSD"},{"footage":1280,"location":"CE-53","jurisdiction":"ITSD"},{"footage":1286,"location":"CE-50","jurisdiction":"ITSD"},{"footage":1293,"location":"CE-47","jurisdiction":"ITSD"},{"footage":1300,"location":"CE-44","jurisdiction":"ITSD"},{"footage":1307,"location":"CE-41","jurisdiction":"ITSD"},{"footage":1314,"location":"CE-38","jurisdiction":"ITSD"},{"footage":1321,"location":"CE-35","jurisdiction":"ITSD"},{"footage":1328,"location":"CE-32","jurisdiction":"ITSD"},{"footage":1333,"location":"CF-30","jurisdiction":"ITSD"},{"footage":1339,"location":"CG-32","jurisdiction":"ITSD"},{"footage":1344,"location":"CG-35","jurisdiction":"ITSD"},{"footage":1350,"location":"CG-38","jurisdiction":"ITSD"},{"footage":1356,"location":"CG-41","jurisdiction":"ITSD"},{"footage":1361,"location":"CG-44","jurisdiction":"ITSD"},{"footage":1367,"location":"CG-47","jurisdiction":"ITSD"},{"footage":1373,"location":"CG-50","jurisdiction":"ITSD"},{"footage":1379,"location":"CG-53","jurisdiction":"ITSD"},{"footage":1384,"location":"CG-56","jurisdiction":"ITSD"},{"footage":1389,"location":"CG-59","jurisdiction":"ITSD"},{"footage":1395,"location":"CG-62","jurisdiction":"ITSD"},{"footage":1401,"location":"CG-65","jurisdiction":"ITSD"},{"footage":1407,"location":"CG-68","jurisdiction":"ITSD"},{"footage":1413,"location":"CI-68","jurisdiction":"ITSD"},{"footage":1421,"location":"CI-65","jurisdiction":"ITSD"},{"footage":1427,"location":"CI-62","jurisdiction":"ITSD"},{"footage":1433,"location":"CI-59","jurisdiction":"ITSD"},{"footage":1438,"location":"CI-56","jurisdiction":"ITSD"},{"footage":1446,"location":"CI-53","jurisdiction":"ITSD"},{"footage":1453,"location":"CI-50","jurisdiction":"ITSD"},{"footage":1458,"location":"CI-47","jurisdiction":"ITSD"},{"footage":1463,"location":"CI-44","jurisdiction":"ITSD"},{"footage":1469,"location":"CI-41","jurisdiction":"ITSD"},{"footage":1475,"location":"CI-38","jurisdiction":"ITSD"},{"footage":1480,"location":"CI-35","jurisdiction":"ITSD"},{"footage":1486,"location":"CI-32","jurisdiction":"ITSD"},{"footage":1491,"location":"CJ-30","jurisdiction":"ITSD"},{"footage":1497,"location":"CK-32","jurisdiction":"ITSD"},{"footage":1502,"location":"CK-35","jurisdiction":"ITSD"},{"footage":1508,"location":"CK-38","jurisdiction":"ITSD"},{"footage":1515,"location":"CK-41","jurisdiction":"ITSD"},{"footage":1521,"location":"CK-44","jurisdiction":"ITSD"},{"footage":1526,"location":"CK-47","jurisdiction":"ITSD"},{"footage":1532,"location":"CK-50","jurisdiction":"ITSD"},{"footage":1539,"location":"CK-53","jurisdiction":"ITSD"},{"footage":1546,"location":"CK-56","jurisdiction":"ITSD"},{"footage":1553,"location":"CK-59","jurisdiction":"ITSD"},{"footage":1560,"location":"CK-62","jurisdiction":"ITSD"},{"footage":1566,"location":"CK-65","jurisdiction":"ITSD"},{"footage":1578,"location":"CM-68","jurisdiction":"ITSD"},{"footage":1584,"location":"CM-65","jurisdiction":"ITSD"},{"footage":1591,"location":"CM-62","jurisdiction":"ITSD"},{"footage":1596,"location":"CM-59","jurisdiction":"ITSD"},{"footage":1610,"location":"CM-53","jurisdiction":"ITSD"},{"footage":1616,"location":"CM-50","jurisdiction":"ITSD"},{"footage":1623,"location":"CM-47","jurisdiction":"ITSD"},{"footage":1629,"location":"CM-44","jurisdiction":"ITSD"},{"footage":1635,"location":"CM-41","jurisdiction":"ITSD"},{"footage":1640,"location":"CM-38","jurisdiction":"ITSD"},{"footage":1646,"location":"CM-35","jurisdiction":"ITSD"},{"footage":1651,"location":"CM-32","jurisdiction":"ITSD"},{"footage":1657,"location":"CN-30","jurisdiction":"ITSD"},{"footage":1664,"location":"CO-32","jurisdiction":"ITSD"},{"footage":1670,"location":"CO-35","jurisdiction":"ITSD"},{"footage":1675,"location":"CO-38","jurisdiction":"ITSD"},{"footage":1681,"location":"CO-41","jurisdiction":"ITSD"},{"footage":1688,"location":"CO-44","jurisdiction":"ITSD"},{"footage":1693,"location":"CO-47","jurisdiction":"ITSD"},{"footage":1699,"location":"CO-50","jurisdiction":"ITSD"},{"footage":1706,"location":"CO-53","jurisdiction":"ITSD"},{"footage":1713,"location":"CO-56","jurisdiction":"ITSD"},{"footage":1720,"location":"CO-59","jurisdiction":"ITSD"},{"footage":1728,"location":"CO-62","jurisdiction":"ITSD"},{"footage":1735,"location":"CO-65","jurisdiction":"ITSD"},{"footage":1741,"location":"CO-68","jurisdiction":"ITSD"},{"footage":1747,"location":"CO-71","jurisdiction":"ITSD"},{"footage":1753,"location":"CP-74","jurisdiction":"ITSD"},{"footage":1758,"location":"CQ-71","jurisdiction":"ITSD"},{"footage":1766,"location":"CQ-68","jurisdiction":"ITSD"},{"footage":1774,"location":"CQ-65","jurisdiction":"ITSD"},{"footage":1783,"location":"CQ-62","jurisdiction":"ITSD"},{"footage":1790,"location":"CQ-59","jurisdiction":"ITSD"},{"footage":1799,"location":"CQ-56","jurisdiction":"ITSD"},{"footage":1811,"location":"CR-53","jurisdiction":"ITSD"},{"footage":1816,"location":"CS-56","jurisdiction":"ITSD"},{"footage":1821,"location":"CS-59","jurisdiction":"ITSD"},{"footage":1826,"location":"CS-62","jurisdiction":"ITSD"},{"footage":1832,"location":"CS-65","jurisdiction":"ITSD"},{"footage":1837,"location":"CS-68","jurisdiction":"ITSD"},{"footage":1842,"location":"CS-71","jurisdiction":"ITSD"},{"footage":1847,"location":"CT-74","jurisdiction":"ITSD"},{"footage":1853,"location":"CU-71","jurisdiction":"ITSD"},{"footage":1860,"location":"CU-68","jurisdiction":"ITSD"},{"footage":1867,"location":"CU-65","jurisdiction":"ITSD"},{"footage":1873,"location":"CU-62","jurisdiction":"ITSD"},{"footage":1880,"location":"CU-59","jurisdiction":"ITSD"},{"footage":1886,"location":"CU-56","jurisdiction":"ITSD"},{"footage":1892,"location":"CV-53","jurisdiction":"ITSD"},{"footage":1899,"location":"CW-56","jurisdiction":"ITSD"},{"footage":1905,"location":"CW-59","jurisdiction":"ITSD"},{"footage":1912,"location":"CW-62","jurisdiction":"ITSD"},{"footage":1918,"location":"CW-65","jurisdiction":"ITSD"},{"footage":1926,"location":"CW-68","jurisdiction":"ITSD"},{"footage":1932,"location":"CW-71","jurisdiction":"ITSD"},{"footage":1938,"location":"CX-74","jurisdiction":"ITSD"},{"footage":1945,"location":"CY-71","jurisdiction":"ITSD"},{"footage":1951,"location":"CY-68","jurisdiction":"ITSD"},{"footage":1958,"location":"CY-65","jurisdiction":"ITSD"},{"footage":1965,"location":"CY-62","jurisdiction":"ITSD"},{"footage":1971,"location":"CY-59","jurisdiction":"ITSD"},{"footage":1978,"location":"CY-56","jurisdiction":"ITSD"},{"footage":1984,"location":"CY-53","jurisdiction":"ITSD"},{"footage":1990,"location":"CV-53","jurisdiction":"ITSD"},{"footage":1995,"location":"CS-53","jurisdiction":"ITSD"},{"footage":2000,"location":"CP-53","jurisdiction":"ITSD"},{"footage":2006,"location":"CO-51","jurisdiction":"ITSD"},{"footage":2012,"location":"CO-48","jurisdiction":"ITSD"},{"footage":2017,"location":"CP-46","jurisdiction":"ITSD"},{"footage":2021,"location":"CQ-44","jurisdiction":"ITSD"},{"footage":2025,"location":"CQ-41","jurisdiction":"ITSD"},{"footage":2030,"location":"CQ-38","jurisdiction":"ITSD"},{"footage":2035,"location":"CQ-35","jurisdiction":"ITSD"},{"footage":2043,"location":"CS-35","jurisdiction":"ITSD"},{"footage":2049,"location":"CS-38","jurisdiction":"ITSD"},{"footage":2055,"location":"CS-41","jurisdiction":"ITSD"},{"footage":2060,"location":"CS-44","jurisdiction":"ITSD"},{"footage":2066,"location":"CT-46","jurisdiction":"ITSD"},{"footage":2071,"location":"CU-44","jurisdiction":"ITSD"},{"footage":2076,"location":"CU-41","jurisdiction":"ITSD"},{"footage":2080,"location":"CU-38","jurisdiction":"ITSD"},{"footage":2093,"location":"CW-35","jurisdiction":"ITSD"},{"footage":2098,"location":"CW-38","jurisdiction":"ITSD"},{"footage":2102,"location":"CW-41","jurisdiction":"ITSD"},{"footage":2107,"location":"CW-44","jurisdiction":"ITSD"},{"footage":2113,"location":"CX-46","jurisdiction":"ITSD"},{"footage":2118,"location":"CY-44","jurisdiction":"ITSD"},{"footage":2125,"location":"CY-41","jurisdiction":"ITSD"},{"footage":2132,"location":"CY-38","jurisdiction":"ITSD"},{"footage":2141,"location":"CY-34","jurisdiction":"ITSD"}]};
+    const LOOKUP_DATA = {
+  "K200": {
+    "zone1": [
+      {
+        "footage": 4,
+        "location": "AY-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 8,
+        "location": "AV-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 16,
+        "location": "AS-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 22,
+        "location": "AP-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 26,
+        "location": "AM-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 43,
+        "location": "AM-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 49,
+        "location": "AM-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 58,
+        "location": "AM-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 66,
+        "location": "AM-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 71,
+        "location": "AM-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 79,
+        "location": "AK-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 84,
+        "location": "AK-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 92,
+        "location": "AK-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 99,
+        "location": "AK-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 106,
+        "location": "AK-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 110,
+        "location": "AK-20",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 115,
+        "location": "AK-23",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 119,
+        "location": "AK-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 128,
+        "location": "AI-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 149,
+        "location": "AI-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 154,
+        "location": "AI-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 161,
+        "location": "AI-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 164,
+        "location": "AI-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 167,
+        "location": "AI-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 175,
+        "location": "AG-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 180,
+        "location": "AG-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 185,
+        "location": "AG-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 190,
+        "location": "AG-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 199,
+        "location": "AG-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 204,
+        "location": "AG-20",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 209,
+        "location": "AG-23",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 217,
+        "location": "AG-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 222,
+        "location": "AE-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 242,
+        "location": "AE-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 247,
+        "location": "AE-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 252,
+        "location": "AE-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 260,
+        "location": "AE-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 265,
+        "location": "AE-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 270,
+        "location": "AC-05",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 275,
+        "location": "AC-08",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 279,
+        "location": "AC-11",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 286,
+        "location": "AC-14",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 291,
+        "location": "AC-17",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 297,
+        "location": "AC-20",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 305,
+        "location": "AC-23",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 313,
+        "location": "AC-26",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 318,
+        "location": "AE-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 324,
+        "location": "AH-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 327,
+        "location": "AK-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 332,
+        "location": "AN-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 337,
+        "location": "AQ-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 343,
+        "location": "AT-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 351,
+        "location": "AW-27",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 357,
+        "location": "AY-28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 363,
+        "location": "AW-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 371,
+        "location": "AT-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 374,
+        "location": "AQ-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 382,
+        "location": "AN-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 388,
+        "location": "AK-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 394,
+        "location": "AH-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 400,
+        "location": "AE-29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 406,
+        "location": "AB-30",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 414,
+        "location": "AE-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 421,
+        "location": "AH-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 428,
+        "location": "AK-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 434,
+        "location": "AN-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 440,
+        "location": "AQ-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 449,
+        "location": "AT-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 455,
+        "location": "AW-31",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 461,
+        "location": "AY-32",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 467,
+        "location": "AW-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 473,
+        "location": "AT-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 479,
+        "location": "AQ-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 486,
+        "location": "AN-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 492,
+        "location": "AK-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 498,
+        "location": "AH-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 501,
+        "location": "AE-33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 508,
+        "location": "AB-34",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 514,
+        "location": "AE-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 524,
+        "location": "AH-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 530,
+        "location": "AK-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 537,
+        "location": "AN-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 543,
+        "location": "AQ-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 550,
+        "location": "AT-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 553,
+        "location": "AW-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 560,
+        "location": "AY-36",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 566,
+        "location": "AW-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 573,
+        "location": "AT-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 580,
+        "location": "AQ-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 586,
+        "location": "AN-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 593,
+        "location": "AK-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 597,
+        "location": "AH-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 600,
+        "location": "AE-37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 607,
+        "location": "AB-38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 617,
+        "location": "AE-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 624,
+        "location": "AH-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 631,
+        "location": "AK-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 642,
+        "location": "AN-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 645,
+        "location": "AQ-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 649,
+        "location": "AT-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 652,
+        "location": "AW-39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 659,
+        "location": "AY-40",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 664,
+        "location": "AW-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 670,
+        "location": "AT-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 677,
+        "location": "AQ-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 688,
+        "location": "AN-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 692,
+        "location": "AK-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 699,
+        "location": "AH-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 707,
+        "location": "AE-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 714,
+        "location": "AB-42",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 721,
+        "location": "AE-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 729,
+        "location": "AH-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 737,
+        "location": "AK-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 740,
+        "location": "AN-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 744,
+        "location": "AQ-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 751,
+        "location": "AT-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 759,
+        "location": "AW-43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 763,
+        "location": "AY-44",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 767,
+        "location": "AW-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 775,
+        "location": "AT-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 782,
+        "location": "AQ-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 786,
+        "location": "AN-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 794,
+        "location": "AK-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 800,
+        "location": "AH-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 806,
+        "location": "AE-45",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 810,
+        "location": "AB-46",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 818,
+        "location": "AE-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 822,
+        "location": "AH-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 830,
+        "location": "AK-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 838,
+        "location": "AN-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 846,
+        "location": "AQ-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 850,
+        "location": "AT-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 854,
+        "location": "AW-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 859,
+        "location": "AY-48",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 867,
+        "location": "AW-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 871,
+        "location": "AT-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 879,
+        "location": "AQ-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 884,
+        "location": "AN-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 892,
+        "location": "AK-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 896,
+        "location": "AH-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 900,
+        "location": "AE-49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 905,
+        "location": "AB-50",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 915,
+        "location": "AE-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 924,
+        "location": "AH-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 935,
+        "location": "AK-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 939,
+        "location": "AN-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 948,
+        "location": "AQ-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 952,
+        "location": "AT-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 957,
+        "location": "AW-51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 961,
+        "location": "AY-52",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 965,
+        "location": "AW-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 970,
+        "location": "AT-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 979,
+        "location": "AQ-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 988,
+        "location": "AN-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 992,
+        "location": "AK-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 997,
+        "location": "AH-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1001,
+        "location": "AE-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1010,
+        "location": "AB-54",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1020,
+        "location": "AE-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1029,
+        "location": "AH-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1033,
+        "location": "AK-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1038,
+        "location": "AN-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1047,
+        "location": "AQ-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1052,
+        "location": "AT-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1057,
+        "location": "AW-55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1061,
+        "location": "AY-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1066,
+        "location": "AW-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1076,
+        "location": "AT-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1080,
+        "location": "AQ-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1090,
+        "location": "AN-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1095,
+        "location": "AK-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1102,
+        "location": "AH-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1109,
+        "location": "AE-57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1116,
+        "location": "AB-58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1123,
+        "location": "AE-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1129,
+        "location": "AH-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1139,
+        "location": "AK-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1144,
+        "location": "AN-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1149,
+        "location": "AQ-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1154,
+        "location": "AT-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1159,
+        "location": "AT-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1169,
+        "location": "AQ-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1174,
+        "location": "AN-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1184,
+        "location": "AK-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1189,
+        "location": "AH-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1194,
+        "location": "AE-61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1199,
+        "location": "AB-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1206,
+        "location": "AE-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1215,
+        "location": "AH-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1220,
+        "location": "AK-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1225,
+        "location": "AN-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1230,
+        "location": "AQ-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1236,
+        "location": "AT-63",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1246,
+        "location": "AT-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1251,
+        "location": "AQ-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1257,
+        "location": "AN-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1268,
+        "location": "AH-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1273,
+        "location": "AE-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1278,
+        "location": "AB-70",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1284,
+        "location": "AE-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1292,
+        "location": "AH-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1300,
+        "location": "AK-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1305,
+        "location": "AN-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1311,
+        "location": "AQ-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1316,
+        "location": "AT-67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1322,
+        "location": "AT-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1328,
+        "location": "AQ-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1333,
+        "location": "AN-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1339,
+        "location": "AK-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1348,
+        "location": "AH-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1356,
+        "location": "AE-69",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1361,
+        "location": "AB-70",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1367,
+        "location": "AE-71",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1373,
+        "location": "AH-71",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1378,
+        "location": "AK-71",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1390,
+        "location": "AM-71",
+        "jurisdiction": "NCCS"
+      }
+    ],
+    "zone2": [
+      {
+        "footage": 20,
+        "location": "BA-32",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 26,
+        "location": "BA-35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 32,
+        "location": "BA-38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 37,
+        "location": "BA-41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 41,
+        "location": "BA-44",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 47,
+        "location": "BA-47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 53,
+        "location": "BA-50",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 58,
+        "location": "BA-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 64,
+        "location": "BA-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 71,
+        "location": "BA-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 77,
+        "location": "BA-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 84,
+        "location": "BA-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 90,
+        "location": "BA-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 97,
+        "location": "BC-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 104,
+        "location": "BC-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 110,
+        "location": "BC-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 115,
+        "location": "BC-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 122,
+        "location": "BC-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 128,
+        "location": "BC-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 133,
+        "location": "BC-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 138,
+        "location": "BC-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 145,
+        "location": "BC-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 152,
+        "location": "BC-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 159,
+        "location": "BC-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 164,
+        "location": "BC-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 171,
+        "location": "BC-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 174,
+        "location": "BD-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 185,
+        "location": "BE-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 187,
+        "location": "BE-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 192,
+        "location": "BE-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 199,
+        "location": "BE-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 207,
+        "location": "BE-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 212,
+        "location": "BE-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 219,
+        "location": "BE-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 224,
+        "location": "BE-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 229,
+        "location": "BE-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 237,
+        "location": "BE-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 244,
+        "location": "BE-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 249,
+        "location": "BE-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 255,
+        "location": "BE-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 262,
+        "location": "BG-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 268,
+        "location": "BG-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 275,
+        "location": "BG-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 283,
+        "location": "BG-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 289,
+        "location": "BG-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 294,
+        "location": "BG-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 302,
+        "location": "BG-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 307,
+        "location": "BG-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 315,
+        "location": "BG-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 321,
+        "location": "BG-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 329,
+        "location": "BG-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 334,
+        "location": "BG-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 340,
+        "location": "BG-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 345,
+        "location": "BH-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 353,
+        "location": "BI-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 359,
+        "location": "BI-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 368,
+        "location": "BI-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 371,
+        "location": "BI-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 374,
+        "location": "BI-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 377,
+        "location": "BI-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 382,
+        "location": "BI-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 388,
+        "location": "BI-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 394,
+        "location": "BI-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 402,
+        "location": "BI-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 408,
+        "location": "BI-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 414,
+        "location": "BI-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 420,
+        "location": "BI-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 426,
+        "location": "BK-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 432,
+        "location": "BK-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 441,
+        "location": "BK-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 447,
+        "location": "BK-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 453,
+        "location": "BK-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 459,
+        "location": "BK-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 465,
+        "location": "BK-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 471,
+        "location": "BK-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 477,
+        "location": "BK-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 490,
+        "location": "BK-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 494,
+        "location": "BK-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 499,
+        "location": "BK-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 506,
+        "location": "BL-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 512,
+        "location": "BM-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 518,
+        "location": "BM-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 525,
+        "location": "BM-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 531,
+        "location": "BM-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 538,
+        "location": "BM-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 541,
+        "location": "BM-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 547,
+        "location": "BM-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 551,
+        "location": "BM-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 557,
+        "location": "BM-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 564,
+        "location": "BM-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 570,
+        "location": "BM-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 577,
+        "location": "BM-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 584,
+        "location": "BM-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 591,
+        "location": "BO-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 597,
+        "location": "BO-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 604,
+        "location": "BO-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 611,
+        "location": "BO-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 618,
+        "location": "BO-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 625,
+        "location": "BO-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 632,
+        "location": "BO-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 637,
+        "location": "BO-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 642,
+        "location": "BO-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 649,
+        "location": "BO-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 657,
+        "location": "BO-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 662,
+        "location": "BO-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 667,
+        "location": "BO-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 671,
+        "location": "BP-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 678,
+        "location": "BQ-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 685,
+        "location": "BQ-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 696,
+        "location": "BQ-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 703,
+        "location": "BQ-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 711,
+        "location": "BQ-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 716,
+        "location": "BQ-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 722,
+        "location": "BQ-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 727,
+        "location": "BQ-53",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 733,
+        "location": "BQ-56",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 737,
+        "location": "BQ-59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 741,
+        "location": "BQ-62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 744,
+        "location": "BQ-65",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 748,
+        "location": "BQ-68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 760,
+        "location": "BS-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 767,
+        "location": "BS-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 775,
+        "location": "BS-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 779,
+        "location": "BS-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 787,
+        "location": "BS-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 791,
+        "location": "BS-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 799,
+        "location": "BS-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 807,
+        "location": "BS-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 847,
+        "location": "BU-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 855,
+        "location": "BU-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 859,
+        "location": "BU-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 867,
+        "location": "BU-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 871,
+        "location": "BU-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 875,
+        "location": "BU-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 884,
+        "location": "BU-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 892,
+        "location": "BU-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 905,
+        "location": "BU-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 913,
+        "location": "BU-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 918,
+        "location": "BU-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 926,
+        "location": "BU-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 931,
+        "location": "BW-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 937,
+        "location": "BW-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 943,
+        "location": "BW-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 950,
+        "location": "BW-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 958,
+        "location": "BW-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 964,
+        "location": "BW-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 971,
+        "location": "BW-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 976,
+        "location": "BW-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 981,
+        "location": "BW-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 986,
+        "location": "BW-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 990,
+        "location": "BW-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 996,
+        "location": "BW-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1001,
+        "location": "BW-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1006,
+        "location": "BX-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1012,
+        "location": "BY-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1017,
+        "location": "BY-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1021,
+        "location": "BY-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1030,
+        "location": "BY-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1035,
+        "location": "BY-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1040,
+        "location": "BY-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1049,
+        "location": "BY-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1056,
+        "location": "BY-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1063,
+        "location": "BY-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1069,
+        "location": "BY-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1075,
+        "location": "BY-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1080,
+        "location": "BY-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1085,
+        "location": "BY-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1091,
+        "location": "CA-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1096,
+        "location": "CA-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1102,
+        "location": "CA-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1107,
+        "location": "CA-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1113,
+        "location": "CA-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1119,
+        "location": "CA-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1124,
+        "location": "CA-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1130,
+        "location": "CA-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1137,
+        "location": "CA-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1143,
+        "location": "CA-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1149,
+        "location": "CA-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1154,
+        "location": "CA-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1159,
+        "location": "CA-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1164,
+        "location": "CB-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1170,
+        "location": "CC-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1175,
+        "location": "CC-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1181,
+        "location": "CC-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1187,
+        "location": "CC-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1193,
+        "location": "CC-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1199,
+        "location": "CC-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1205,
+        "location": "CC-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1211,
+        "location": "CC-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1217,
+        "location": "CC-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1224,
+        "location": "CC-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1230,
+        "location": "CC-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1235,
+        "location": "CC-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1241,
+        "location": "CC-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1247,
+        "location": "CE-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1254,
+        "location": "CE-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1260,
+        "location": "CE-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1267,
+        "location": "CE-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1273,
+        "location": "CE-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1280,
+        "location": "CE-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1286,
+        "location": "CE-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1293,
+        "location": "CE-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1300,
+        "location": "CE-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1307,
+        "location": "CE-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1314,
+        "location": "CE-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1321,
+        "location": "CE-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1328,
+        "location": "CE-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1333,
+        "location": "CF-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1339,
+        "location": "CG-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1344,
+        "location": "CG-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1350,
+        "location": "CG-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1356,
+        "location": "CG-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1361,
+        "location": "CG-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1367,
+        "location": "CG-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1373,
+        "location": "CG-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1379,
+        "location": "CG-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1384,
+        "location": "CG-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1389,
+        "location": "CG-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1395,
+        "location": "CG-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1401,
+        "location": "CG-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1407,
+        "location": "CG-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1413,
+        "location": "CI-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1421,
+        "location": "CI-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1427,
+        "location": "CI-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1433,
+        "location": "CI-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1438,
+        "location": "CI-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1446,
+        "location": "CI-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1453,
+        "location": "CI-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1458,
+        "location": "CI-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1463,
+        "location": "CI-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1469,
+        "location": "CI-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1475,
+        "location": "CI-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1480,
+        "location": "CI-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1486,
+        "location": "CI-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1491,
+        "location": "CJ-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1497,
+        "location": "CK-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1502,
+        "location": "CK-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1508,
+        "location": "CK-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1515,
+        "location": "CK-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1521,
+        "location": "CK-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1526,
+        "location": "CK-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1532,
+        "location": "CK-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1539,
+        "location": "CK-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1546,
+        "location": "CK-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1553,
+        "location": "CK-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1560,
+        "location": "CK-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1566,
+        "location": "CK-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1578,
+        "location": "CM-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1584,
+        "location": "CM-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1591,
+        "location": "CM-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1596,
+        "location": "CM-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1610,
+        "location": "CM-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1616,
+        "location": "CM-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1623,
+        "location": "CM-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1629,
+        "location": "CM-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1635,
+        "location": "CM-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1640,
+        "location": "CM-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1646,
+        "location": "CM-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1651,
+        "location": "CM-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1657,
+        "location": "CN-30",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1664,
+        "location": "CO-32",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1670,
+        "location": "CO-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1675,
+        "location": "CO-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1681,
+        "location": "CO-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1688,
+        "location": "CO-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1693,
+        "location": "CO-47",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1699,
+        "location": "CO-50",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1706,
+        "location": "CO-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1713,
+        "location": "CO-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1720,
+        "location": "CO-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1728,
+        "location": "CO-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1735,
+        "location": "CO-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1741,
+        "location": "CO-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1747,
+        "location": "CO-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1753,
+        "location": "CP-74",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1758,
+        "location": "CQ-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1766,
+        "location": "CQ-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1774,
+        "location": "CQ-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1783,
+        "location": "CQ-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1790,
+        "location": "CQ-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1799,
+        "location": "CQ-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1811,
+        "location": "CR-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1816,
+        "location": "CS-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1821,
+        "location": "CS-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1826,
+        "location": "CS-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1832,
+        "location": "CS-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1837,
+        "location": "CS-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1842,
+        "location": "CS-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1847,
+        "location": "CT-74",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1853,
+        "location": "CU-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1860,
+        "location": "CU-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1867,
+        "location": "CU-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1873,
+        "location": "CU-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1880,
+        "location": "CU-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1886,
+        "location": "CU-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1892,
+        "location": "CV-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1899,
+        "location": "CW-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1905,
+        "location": "CW-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1912,
+        "location": "CW-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1918,
+        "location": "CW-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1926,
+        "location": "CW-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1932,
+        "location": "CW-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1938,
+        "location": "CX-74",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1945,
+        "location": "CY-71",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1951,
+        "location": "CY-68",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1958,
+        "location": "CY-65",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1965,
+        "location": "CY-62",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1971,
+        "location": "CY-59",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1978,
+        "location": "CY-56",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1984,
+        "location": "CY-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1990,
+        "location": "CV-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 1995,
+        "location": "CS-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2000,
+        "location": "CP-53",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2006,
+        "location": "CO-51",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2012,
+        "location": "CO-48",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2017,
+        "location": "CP-46",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2021,
+        "location": "CQ-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2025,
+        "location": "CQ-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2030,
+        "location": "CQ-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2035,
+        "location": "CQ-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2043,
+        "location": "CS-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2049,
+        "location": "CS-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2055,
+        "location": "CS-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2060,
+        "location": "CS-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2066,
+        "location": "CT-46",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2071,
+        "location": "CU-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2076,
+        "location": "CU-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2080,
+        "location": "CU-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2093,
+        "location": "CW-35",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2098,
+        "location": "CW-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2102,
+        "location": "CW-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2107,
+        "location": "CW-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2113,
+        "location": "CX-46",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2118,
+        "location": "CY-44",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2125,
+        "location": "CY-41",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2132,
+        "location": "CY-38",
+        "jurisdiction": "ITSD"
+      },
+      {
+        "footage": 2141,
+        "location": "CY-34",
+        "jurisdiction": "ITSD"
+      }
+    ]
+  },
+  "E102": {
+    "zone1": [
+      {
+        "footage": 33,
+        "location": "AS12",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 43,
+        "location": "AT16",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 50,
+        "location": "AY16",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 62,
+        "location": "BD16",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 72,
+        "location": "BH17",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 83,
+        "location": "BH23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 96,
+        "location": "BC23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 103,
+        "location": "AX23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 114,
+        "location": "AS23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 122,
+        "location": "AN23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 136,
+        "location": "AJ22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 143,
+        "location": "AJ17",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 151,
+        "location": "AE18",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 165,
+        "location": "AE23",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 175,
+        "location": "AE28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 186,
+        "location": "AJ29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 194,
+        "location": "AO29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 198,
+        "location": "AS29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 212,
+        "location": "AX29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 224,
+        "location": "BC29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 231,
+        "location": "BH29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 243,
+        "location": "BM29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 252,
+        "location": "BM33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 264,
+        "location": "BM38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 275,
+        "location": "BH38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 281,
+        "location": "BC38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 293,
+        "location": "AX38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 302,
+        "location": "AS38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 309,
+        "location": "AO38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 320,
+        "location": "AJ38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 326,
+        "location": "AG38",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 340,
+        "location": "AG33",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 343,
+        "location": "AE32",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 349,
+        "location": "AD35",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 363,
+        "location": "AD41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 372,
+        "location": "AD46",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 376,
+        "location": "AD48",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 390,
+        "location": "AJ49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 399,
+        "location": "AN49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 407,
+        "location": "AS49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 419,
+        "location": "AX49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 429,
+        "location": "BC49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 435,
+        "location": "BH49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 451,
+        "location": "BM50",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 464,
+        "location": "BM57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 476,
+        "location": "BH58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 488,
+        "location": "BC58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 497,
+        "location": "AX58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 519,
+        "location": "AN58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 528,
+        "location": "AJ58",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 533,
+        "location": "AF59",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 540,
+        "location": "AF62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 560,
+        "location": "AF67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 570,
+        "location": "AF73",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 578,
+        "location": "AB73",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 591,
+        "location": "AB78",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 600,
+        "location": "AB84",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 610,
+        "location": "AE84",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 613,
+        "location": "AE83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 617,
+        "location": "AE80",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 629,
+        "location": "AE75",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 638,
+        "location": "AG79",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 653,
+        "location": "AJ83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 661,
+        "location": "AN83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 681,
+        "location": "AX83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 691,
+        "location": "BC83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 702,
+        "location": "BH83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 711,
+        "location": "BM83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1290,
+        "location": "BM76",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1295,
+        "location": "BM72",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1303,
+        "location": "BM68",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1316,
+        "location": "BI67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1317,
+        "location": "AY67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1325,
+        "location": "BD67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1346,
+        "location": "AT67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1357,
+        "location": "AO67",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1366,
+        "location": "AJ67",
+        "jurisdiction": "NCCS"
+      }
+    ],
+    "zone2": [
+      {
+        "footage": 719,
+        "location": "BQ83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 722,
+        "location": "BT83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 735,
+        "location": "BX83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 745,
+        "location": "CD83",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 756,
+        "location": "CF80",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 764,
+        "location": "CF76",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 775,
+        "location": "CF71",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 785,
+        "location": "CF66",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 792,
+        "location": "CF62",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 802,
+        "location": "CF57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 810,
+        "location": "CF54",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 819,
+        "location": "CF49",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 830,
+        "location": "CF44",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 839,
+        "location": "CF41",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 850,
+        "location": "CF34",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 861,
+        "location": "CF28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 866,
+        "location": "CF25",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 875,
+        "location": "CF21",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 882,
+        "location": "CF18",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 890,
+        "location": "CF14",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 898,
+        "location": "CE13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 905,
+        "location": "CA13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 911,
+        "location": "BX13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 917,
+        "location": "BU13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 921,
+        "location": "BR13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 933,
+        "location": "BM13",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 940,
+        "location": "BM16",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 948,
+        "location": "BM19",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 958,
+        "location": "BN24",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 970,
+        "location": "BS22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 975,
+        "location": "BU22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 979,
+        "location": "BW22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 985,
+        "location": "BZ22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 989,
+        "location": "CB22",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 997,
+        "location": "CD25",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1006,
+        "location": "CC28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1010,
+        "location": "CA28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1016,
+        "location": "BX28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1028,
+        "location": "BR28",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1034,
+        "location": "BP29",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1043,
+        "location": "BP34",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1048,
+        "location": "BP36",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1051,
+        "location": "BR37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1064,
+        "location": "BW37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1072,
+        "location": "CA37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1078,
+        "location": "CD37",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1083,
+        "location": "CE39",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1096,
+        "location": "CE46",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1109,
+        "location": "CA47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1116,
+        "location": "BW47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1123,
+        "location": "BS47",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1135,
+        "location": "BR43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1148,
+        "location": "BM43",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1158,
+        "location": "BO48",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1161,
+        "location": "BP51",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1174,
+        "location": "BP55",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1179,
+        "location": "BQ57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1186,
+        "location": "BU57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1194,
+        "location": "BY57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1202,
+        "location": "CA57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1208,
+        "location": "CD57",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1216,
+        "location": "CD61",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1222,
+        "location": "CD66",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1234,
+        "location": "CD71",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1240,
+        "location": "CB74",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1245,
+        "location": "CD76",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1250,
+        "location": "CA76",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1269,
+        "location": "BV76",
+        "jurisdiction": "NCCS"
+      },
+      {
+        "footage": 1283,
+        "location": "BQ76",
+        "jurisdiction": "NCCS"
+      }
+    ]
+  }
+};
+    const roomSelect = document.getElementById('room');
     const zoneSelect = document.getElementById('zone');
     const footageInput = document.getElementById('footage');
     const locateButton = document.getElementById('locate');
@@ -200,7 +3713,7 @@ button {
     }
 
     function updateRangeHint() {
-      const points = LOOKUP_DATA[zoneSelect.value];
+      const points = LOOKUP_DATA[roomSelect.value][zoneSelect.value];
       rangeHint.textContent = 'Mapped points: ' + formatFeet(points[0].footage) + '–' + formatFeet(points[points.length - 1].footage);
       result.className = 'result';
     }
@@ -220,9 +3733,9 @@ button {
         return;
       }
 
-      const points = LOOKUP_DATA[zoneSelect.value];
+      const points = LOOKUP_DATA[roomSelect.value][zoneSelect.value];
       const point = nearestPoint(points, target);
-      const isItsd = point.jurisdiction === 'ITSD';
+      const isItsd = roomSelect.value === 'K200' && point.jurisdiction === 'ITSD';
       result.className = 'result ' + (isItsd ? 'itsd' : 'nccs') + ' show';
       badge.style.background = '';
       locationOutput.textContent = point.location;
@@ -231,18 +3744,36 @@ button {
         ? 'OUTSIDE NCCS JURISDICTION — no NCCS response required.'
         : 'Within NCCS jurisdiction.';
       const difference = Math.abs(target - point.footage);
-      detail.textContent = 'Entered ' + formatFeet(target) + ' · nearest mapped point ' + formatFeet(point.footage) +
+      detail.textContent = roomSelect.value + ' · ' + zoneSelect.options[zoneSelect.selectedIndex].text + ' · Entered ' + formatFeet(target) + ' · nearest mapped point ' + formatFeet(point.footage) +
         (difference ? ' · difference ' + formatFeet(difference) : ' · exact match');
 
       const outside = target < points[0].footage || target > points[points.length - 1].footage;
       edgeNote.className = 'edge-note' + (outside ? ' show' : '');
       edgeNote.textContent = outside ? 'Reading is outside the mapped footage span; the nearest endpoint was used.' : '';
+      if (roomSelect.value === 'E102' && zoneSelect.value === 'zone1' && target > 711 && target < 1290) {
+        edgeNote.className = 'edge-note show';
+        edgeNote.textContent = 'No Zone 1 points are listed between 711 and 1,290 ft. Verify the zone and location before responding.';
+      }
     }
 
-    zoneSelect.addEventListener('change', updateRangeHint);
+    for (const room of Object.keys(LOOKUP_DATA)) {
+      roomSelect.add(new Option(room, room));
+    }
+    roomSelect.addEventListener('change', () => {
+      zoneSelect.value = 'zone1';
+      footageInput.value = '';
+      updateRangeHint();
+    });
+    zoneSelect.addEventListener('change', () => {
+      footageInput.value = '';
+      updateRangeHint();
+    });
     locateButton.addEventListener('click', showLookup);
     footageInput.addEventListener('keydown', event => { if (event.key === 'Enter') showLookup(); });
     updateRangeHint();
   </script>
 </body>
 </html>
+
+
+
